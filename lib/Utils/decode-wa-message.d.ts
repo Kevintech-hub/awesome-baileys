@@ -39,8 +39,12 @@ export declare const NACK_REASONS: {
 export declare const SERVER_ERROR_CODES: {
     /** Group addressing mode is stale — re-query group metadata */
     readonly StaleGroupAddressingMode: "421";
-    /** 1:1 message missing privacy token (tctoken) */
-    readonly MissingTcToken: "463";
+    /**
+     * 1:1 message missing privacy token (tctoken). Usually means the account is
+     * restricted: WhatsApp blocks starting new chats but preserves existing ones,
+     * since established chats already carry a tctoken.
+     */
+    readonly MessageAccountRestriction: "463";
     /** New chat messages rate limited */
     readonly NewChatMessagesCapped: "475";
     /** Stanza validation failure (SMAX_INVALID) — likely stale device session */

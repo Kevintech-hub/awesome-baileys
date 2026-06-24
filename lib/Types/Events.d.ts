@@ -1,6 +1,6 @@
 import type { Boom } from '@hapi/boom';
 import { proto } from '../../WAProto/index.js';
-import type { AuthenticationCreds } from './Auth.js';
+import type { AuthenticationCreds, LIDMapping } from './Auth.js';
 import type { WACallEvent } from './Call.js';
 import type { Chat, ChatUpdate, PresenceData } from './Chat.js';
 import type { Contact } from './Contact.js';
@@ -19,10 +19,25 @@ export type BaileysEventMap = {
         chats: Chat[];
         contacts: Contact[];
         messages: WAMessage[];
+        lidPnMappings?: LIDMapping[];
         isLatest?: boolean;
         progress?: number | null;
         syncType?: proto.HistorySync.HistorySyncType | null;
+        pastParticipants?: proto.IPastParticipants[] | null;
+        chunkOrder?: number | null;
         peerDataRequestSessionId?: string | null;
+    };
+    /** signals history sync milestones (completion or stall) per sync type */
+    'messaging-history.status': {
+        /** which sync phase this status refers to */
+        syncType: proto.HistorySync.HistorySyncType;
+        /** the status of this sync phase */
+        status: 'complete' | 'paused';
+        /**
+         * progress === 100 was received from the server.
+         * when false, completion was inferred via timeout (no more chunks arriving).
+         */
+        explicit: boolean;
     };
     /** upsert chats */
     'chats.upsert': Chat[];
@@ -31,6 +46,11 @@ export type BaileysEventMap = {
     'lid-mapping.update': {
         lid: string;
         pn: string;
+    };
+    'account-reachout-timelock.update': {
+        enforcement_type: string;
+        is_active: boolean;
+        time_enforcement_ends: number;
     };
     /** delete chats with given ID */
     'chats.delete': string[];
@@ -81,6 +101,7 @@ export type BaileysEventMap = {
         id: string;
         author: string;
         authorPn?: string;
+        authorUsername?: string;
         participants: GroupParticipant[];
         action: ParticipantAction;
     };
@@ -88,6 +109,7 @@ export type BaileysEventMap = {
         id: string;
         author: string;
         authorPn?: string;
+        authorUsername?: string;
         participant: string;
         participantPn?: string;
         action: RequestJoinAction;
@@ -186,6 +208,8 @@ export type BufferedEventData = {
         isLatest: boolean;
         progress?: number | null;
         syncType?: proto.HistorySync.HistorySyncType;
+        pastParticipants?: proto.IPastParticipants[];
+        chunkOrder?: number | null;
         peerDataRequestSessionId?: string;
     };
     chatUpserts: {

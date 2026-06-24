@@ -16,7 +16,10 @@ export * from './event-buffer.js';
 export * from './process-message.js';
 export * from './message-retry-manager.js';
 export * from './browser-utils.js';
+export * from './companion-reg-client-utils.js';
 export * from './identity-change-handler.js';
 export * from './tc-token-utils.js';
 export * from './reporting-utils.js';
+export * from './stanza-ack.js';
+export { makeOfflineNodeProcessor, type OfflineNodeProcessorDeps, type MessageType as OfflineNodeMessageType } from './offline-node-processor.js';
 //# sourceMappingURL=index.d.ts.map

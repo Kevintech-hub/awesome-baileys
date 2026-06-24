@@ -51,6 +51,8 @@ export type SocketConfig = {
     version: WAVersion;
     /** override browser config */
     browser: WABrowserDescription;
+    /** pushName to attach to payload */
+    pushName?: string;
     /** agent used for fetch requests -- uploading/downloading media */
     fetchAgent?: Agent;
     /** should the QR be printed in the terminal
