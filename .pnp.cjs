@@ -50,16 +50,16 @@ const RAW_RUNTIME_STATE =
           ["jimp", "npm:1.6.0"],\
           ["jiti", "npm:2.6.1"],\
           ["json", "npm:11.0.0"],\
-          ["libsignal", "https://github.com/whiskeysockets/libsignal-node.git#commit=1c30d7d7e76a3b0aa120b04dc6a26f5a12dccf67"],\
+          ["libsignal", "npm:6.0.0"],\
           ["link-preview-js", "npm:3.2.0"],\
           ["lru-cache", "npm:11.2.4"],\
-          ["music-metadata", "npm:11.10.4"],\
+          ["music-metadata", "npm:11.12.1"],\
           ["open", "npm:8.4.2"],\
           ["p-queue", "npm:9.0.1"],\
           ["pino", "npm:9.14.0"],\
           ["pino-pretty", "npm:13.1.3"],\
           ["prettier", "npm:3.7.4"],\
-          ["protobufjs", "npm:7.5.4"],\
+          ["protobufjs", "npm:7.6.4"],\
           ["protobufjs-cli", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:1.2.0"],\
           ["release-it", "npm:15.11.0"],\
           ["ts-jest", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:29.4.6"],\
@@ -68,6 +68,7 @@ const RAW_RUNTIME_STATE =
           ["typedoc", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:0.27.9"],\
           ["typedoc-plugin-markdown", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:4.4.2"],\
           ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"],\
+          ["whatsapp-rust-bridge", "npm:0.5.4"],\
           ["ws", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:8.18.3"]\
         ],\
         "linkType": "SOFT"\
@@ -2593,30 +2594,29 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@protobufjs/codegen", [\
-      ["npm:2.0.4", {\
-        "packageLocation": "../.yarn/berry/cache/@protobufjs-codegen-npm-2.0.4-36e188bbe6-10c0.zip/node_modules/@protobufjs/codegen/",\
+      ["npm:2.0.5", {\
+        "packageLocation": "../.yarn/berry/cache/@protobufjs-codegen-npm-2.0.5-bb74ff329d-10c0.zip/node_modules/@protobufjs/codegen/",\
         "packageDependencies": [\
-          ["@protobufjs/codegen", "npm:2.0.4"]\
+          ["@protobufjs/codegen", "npm:2.0.5"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@protobufjs/eventemitter", [\
-      ["npm:1.1.0", {\
-        "packageLocation": "../.yarn/berry/cache/@protobufjs-eventemitter-npm-1.1.0-029cc7d431-10c0.zip/node_modules/@protobufjs/eventemitter/",\
+      ["npm:1.1.1", {\
+        "packageLocation": "../.yarn/berry/cache/@protobufjs-eventemitter-npm-1.1.1-dbe0dfc812-10c0.zip/node_modules/@protobufjs/eventemitter/",\
         "packageDependencies": [\
-          ["@protobufjs/eventemitter", "npm:1.1.0"]\
+          ["@protobufjs/eventemitter", "npm:1.1.1"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@protobufjs/fetch", [\
-      ["npm:1.1.0", {\
-        "packageLocation": "../.yarn/berry/cache/@protobufjs-fetch-npm-1.1.0-ca857b7df4-10c0.zip/node_modules/@protobufjs/fetch/",\
+      ["npm:1.1.1", {\
+        "packageLocation": "../.yarn/berry/cache/@protobufjs-fetch-npm-1.1.1-b98d5396a8-10c0.zip/node_modules/@protobufjs/fetch/",\
         "packageDependencies": [\
           ["@protobufjs/aspromise", "npm:1.1.2"],\
-          ["@protobufjs/fetch", "npm:1.1.0"],\
-          ["@protobufjs/inquire", "npm:1.1.0"]\
+          ["@protobufjs/fetch", "npm:1.1.1"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -2626,15 +2626,6 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/@protobufjs-float-npm-1.0.2-5678f64d08-10c0.zip/node_modules/@protobufjs/float/",\
         "packageDependencies": [\
           ["@protobufjs/float", "npm:1.0.2"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["@protobufjs/inquire", [\
-      ["npm:1.1.0", {\
-        "packageLocation": "../.yarn/berry/cache/@protobufjs-inquire-npm-1.1.0-3c7759e9ce-10c0.zip/node_modules/@protobufjs/inquire/",\
-        "packageDependencies": [\
-          ["@protobufjs/inquire", "npm:1.1.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -2658,10 +2649,10 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@protobufjs/utf8", [\
-      ["npm:1.1.0", {\
-        "packageLocation": "../.yarn/berry/cache/@protobufjs-utf8-npm-1.1.0-02c590807c-10c0.zip/node_modules/@protobufjs/utf8/",\
+      ["npm:1.1.1", {\
+        "packageLocation": "../.yarn/berry/cache/@protobufjs-utf8-npm-1.1.1-77a500f5e9-10c0.zip/node_modules/@protobufjs/utf8/",\
         "packageDependencies": [\
-          ["@protobufjs/utf8", "npm:1.1.0"]\
+          ["@protobufjs/utf8", "npm:1.1.1"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -2936,15 +2927,6 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["@types/long", [\
-      ["npm:4.0.2", {\
-        "packageLocation": "../.yarn/berry/cache/@types-long-npm-4.0.2-e7bdc00dd4-10c0.zip/node_modules/@types/long/",\
-        "packageDependencies": [\
-          ["@types/long", "npm:4.0.2"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["@types/markdown-it", [\
       ["npm:14.1.2", {\
         "packageLocation": "../.yarn/berry/cache/@types-markdown-it-npm-14.1.2-d0c4e12c49-10c0.zip/node_modules/@types/markdown-it/",\
@@ -2966,13 +2948,6 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@types/node", [\
-      ["npm:10.17.60", {\
-        "packageLocation": "../.yarn/berry/cache/@types-node-npm-10.17.60-63ac1f669f-10c0.zip/node_modules/@types/node/",\
-        "packageDependencies": [\
-          ["@types/node", "npm:10.17.60"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:16.9.1", {\
         "packageLocation": "../.yarn/berry/cache/@types-node-npm-16.9.1-bde6d3b0c9-10c0.zip/node_modules/@types/node/",\
         "packageDependencies": [\
@@ -3983,16 +3958,16 @@ const RAW_RUNTIME_STATE =
           ["jimp", "npm:1.6.0"],\
           ["jiti", "npm:2.6.1"],\
           ["json", "npm:11.0.0"],\
-          ["libsignal", "https://github.com/whiskeysockets/libsignal-node.git#commit=1c30d7d7e76a3b0aa120b04dc6a26f5a12dccf67"],\
+          ["libsignal", "npm:6.0.0"],\
           ["link-preview-js", "npm:3.2.0"],\
           ["lru-cache", "npm:11.2.4"],\
-          ["music-metadata", "npm:11.10.4"],\
+          ["music-metadata", "npm:11.12.1"],\
           ["open", "npm:8.4.2"],\
           ["p-queue", "npm:9.0.1"],\
           ["pino", "npm:9.14.0"],\
           ["pino-pretty", "npm:13.1.3"],\
           ["prettier", "npm:3.7.4"],\
-          ["protobufjs", "npm:7.5.4"],\
+          ["protobufjs", "npm:7.6.4"],\
           ["protobufjs-cli", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:1.2.0"],\
           ["release-it", "npm:15.11.0"],\
           ["ts-jest", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:29.4.6"],\
@@ -4001,6 +3976,7 @@ const RAW_RUNTIME_STATE =
           ["typedoc", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:0.27.9"],\
           ["typedoc-plugin-markdown", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:4.4.2"],\
           ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"],\
+          ["whatsapp-rust-bridge", "npm:0.5.4"],\
           ["ws", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:8.18.3"]\
         ],\
         "linkType": "SOFT"\
@@ -6043,11 +6019,11 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["npm:21.2.0", {\
-        "packageLocation": "../.yarn/berry/cache/file-type-npm-21.2.0-90527d88f0-10c0.zip/node_modules/file-type/",\
+      ["npm:21.3.4", {\
+        "packageLocation": "../.yarn/berry/cache/file-type-npm-21.3.4-180fbe3207-10c0.zip/node_modules/file-type/",\
         "packageDependencies": [\
           ["@tokenizer/inflate", "npm:0.4.1"],\
-          ["file-type", "npm:21.2.0"],\
+          ["file-type", "npm:21.3.4"],\
           ["strtok3", "npm:10.3.4"],\
           ["token-types", "npm:6.1.2"],\
           ["uint8array-extras", "npm:1.5.0"]\
@@ -8320,12 +8296,12 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["libsignal", [\
-      ["https://github.com/whiskeysockets/libsignal-node.git#commit=1c30d7d7e76a3b0aa120b04dc6a26f5a12dccf67", {\
-        "packageLocation": "../.yarn/berry/cache/libsignal-https-1afc8e9ce2-10c0.zip/node_modules/libsignal/",\
+      ["npm:6.0.0", {\
+        "packageLocation": "../.yarn/berry/cache/libsignal-npm-6.0.0-163303371e-10c0.zip/node_modules/libsignal/",\
         "packageDependencies": [\
           ["curve25519-js", "npm:0.0.4"],\
-          ["libsignal", "https://github.com/whiskeysockets/libsignal-node.git#commit=1c30d7d7e76a3b0aa120b04dc6a26f5a12dccf67"],\
-          ["protobufjs", "npm:6.8.8"]\
+          ["libsignal", "npm:6.0.0"],\
+          ["protobufjs", "npm:7.6.4"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -8471,13 +8447,6 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["long", [\
-      ["npm:4.0.0", {\
-        "packageLocation": "../.yarn/berry/cache/long-npm-4.0.0-ecd96a31ed-10c0.zip/node_modules/long/",\
-        "packageDependencies": [\
-          ["long", "npm:4.0.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:5.3.2", {\
         "packageLocation": "../.yarn/berry/cache/long-npm-5.3.2-f80d0f7d39-10c0.zip/node_modules/long/",\
         "packageDependencies": [\
@@ -8914,19 +8883,20 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["music-metadata", [\
-      ["npm:11.10.4", {\
-        "packageLocation": "../.yarn/berry/cache/music-metadata-npm-11.10.4-1048dadc6f-10c0.zip/node_modules/music-metadata/",\
+      ["npm:11.12.1", {\
+        "packageLocation": "../.yarn/berry/cache/music-metadata-npm-11.12.1-d000281fa7-10c0.zip/node_modules/music-metadata/",\
         "packageDependencies": [\
           ["@borewit/text-codec", "npm:0.2.1"],\
           ["@tokenizer/token", "npm:0.3.0"],\
           ["content-type", "npm:1.0.5"],\
           ["debug", "virtual:8ccf6281a34ec7fc1e677d2df57de966d943b398fe0f5b794098d66ccb1daeb8bafd2fe7a393779a91a9f4005093f03af1c15af695094bcd8ee137e78ae9c312#npm:4.4.3"],\
-          ["file-type", "npm:21.2.0"],\
+          ["file-type", "npm:21.3.4"],\
           ["media-typer", "npm:1.1.0"],\
-          ["music-metadata", "npm:11.10.4"],\
+          ["music-metadata", "npm:11.12.1"],\
           ["strtok3", "npm:10.3.4"],\
           ["token-types", "npm:6.1.2"],\
-          ["uint8array-extras", "npm:1.5.0"]\
+          ["uint8array-extras", "npm:1.5.0"],\
+          ["win-guid", "npm:0.2.1"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -9912,42 +9882,21 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["protobufjs", [\
-      ["npm:6.8.8", {\
-        "packageLocation": "./.yarn/unplugged/protobufjs-npm-6.8.8-0d85a356f7/node_modules/protobufjs/",\
+      ["npm:7.6.4", {\
+        "packageLocation": "./.yarn/unplugged/protobufjs-npm-7.6.4-97603a5239/node_modules/protobufjs/",\
         "packageDependencies": [\
           ["@protobufjs/aspromise", "npm:1.1.2"],\
           ["@protobufjs/base64", "npm:1.1.2"],\
-          ["@protobufjs/codegen", "npm:2.0.4"],\
-          ["@protobufjs/eventemitter", "npm:1.1.0"],\
-          ["@protobufjs/fetch", "npm:1.1.0"],\
+          ["@protobufjs/codegen", "npm:2.0.5"],\
+          ["@protobufjs/eventemitter", "npm:1.1.1"],\
+          ["@protobufjs/fetch", "npm:1.1.1"],\
           ["@protobufjs/float", "npm:1.0.2"],\
-          ["@protobufjs/inquire", "npm:1.1.0"],\
           ["@protobufjs/path", "npm:1.1.2"],\
           ["@protobufjs/pool", "npm:1.1.0"],\
-          ["@protobufjs/utf8", "npm:1.1.0"],\
-          ["@types/long", "npm:4.0.2"],\
-          ["@types/node", "npm:10.17.60"],\
-          ["long", "npm:4.0.0"],\
-          ["protobufjs", "npm:6.8.8"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:7.5.4", {\
-        "packageLocation": "./.yarn/unplugged/protobufjs-npm-7.5.4-4d6f681551/node_modules/protobufjs/",\
-        "packageDependencies": [\
-          ["@protobufjs/aspromise", "npm:1.1.2"],\
-          ["@protobufjs/base64", "npm:1.1.2"],\
-          ["@protobufjs/codegen", "npm:2.0.4"],\
-          ["@protobufjs/eventemitter", "npm:1.1.0"],\
-          ["@protobufjs/fetch", "npm:1.1.0"],\
-          ["@protobufjs/float", "npm:1.0.2"],\
-          ["@protobufjs/inquire", "npm:1.1.0"],\
-          ["@protobufjs/path", "npm:1.1.2"],\
-          ["@protobufjs/pool", "npm:1.1.0"],\
-          ["@protobufjs/utf8", "npm:1.1.0"],\
+          ["@protobufjs/utf8", "npm:1.1.1"],\
           ["@types/node", "npm:25.0.3"],\
           ["long", "npm:5.3.2"],\
-          ["protobufjs", "npm:7.5.4"]\
+          ["protobufjs", "npm:7.6.4"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -9971,7 +9920,7 @@ const RAW_RUNTIME_STATE =
           ["glob", "npm:8.1.0"],\
           ["jsdoc", "npm:4.0.5"],\
           ["minimist", "npm:1.2.8"],\
-          ["protobufjs", "npm:7.5.4"],\
+          ["protobufjs", "npm:7.6.4"],\
           ["protobufjs-cli", "virtual:28fa16699f2a4a54f3ab08897ff127c8335fb6b623b6a66d33b0608c4c4a8cf7560dc197426389eb4c1816f7cd0d424e59f1fa35ea3cd20e3f9ce646cad98965#npm:1.2.0"],\
           ["semver", "npm:7.7.3"],\
           ["tmp", "npm:0.2.5"],\
@@ -11875,6 +11824,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["whatsapp-rust-bridge", [\
+      ["npm:0.5.4", {\
+        "packageLocation": "../.yarn/berry/cache/whatsapp-rust-bridge-npm-0.5.4-d12c15d328-10c0.zip/node_modules/whatsapp-rust-bridge/",\
+        "packageDependencies": [\
+          ["whatsapp-rust-bridge", "npm:0.5.4"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["whatwg-url", [\
       ["npm:5.0.0", {\
         "packageLocation": "../.yarn/berry/cache/whatwg-url-npm-5.0.0-374fb45e60-10c0.zip/node_modules/whatwg-url/",\
@@ -11984,6 +11942,15 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/wildcard-match-npm-5.1.2-1cc37e663e-10c0.zip/node_modules/wildcard-match/",\
         "packageDependencies": [\
           ["wildcard-match", "npm:5.1.2"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["win-guid", [\
+      ["npm:0.2.1", {\
+        "packageLocation": "../.yarn/berry/cache/win-guid-npm-0.2.1-23fbdb91ae-10c0.zip/node_modules/win-guid/",\
+        "packageDependencies": [\
+          ["win-guid", "npm:0.2.1"]\
         ],\
         "linkType": "HARD"\
       }]\
