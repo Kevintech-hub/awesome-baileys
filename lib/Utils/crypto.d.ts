@@ -2,6 +2,12 @@ import type { KeyPair } from '../Types/index.js';
 export { md5, hkdf } from 'whatsapp-rust-bridge';
 /** prefix version byte to the pub keys, required for some curve crypto functions */
 export declare const generateSignalPubKey: (pubKey: Uint8Array | Buffer) => Uint8Array<ArrayBufferLike> | Buffer<ArrayBufferLike>;
+/**
+ * Coerce a stored messageSecret (or any stored key material) into raw bytes. Some stores
+ * serialise Buffers to JSON as a base64 string or a { type: 'Buffer', data: [...] } object,
+ * which would otherwise break HMAC/HKDF key derivation.
+ */
+export declare function toMessageSecretBytes(secret: unknown): Buffer | undefined;
 export declare const Curve: {
     generateKeyPair: () => KeyPair;
     sharedKey: (privateKey: Uint8Array, publicKey: Uint8Array) => Buffer<ArrayBuffer>;

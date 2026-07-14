@@ -38,6 +38,8 @@ export type BotListInfo = {
 export type ChatMutation = {
     syncAction: proto.ISyncActionData;
     index: string[];
+    /** SET or REMOVE — absent is treated as SET */
+    operation?: proto.SyncdMutation.SyncdOperation;
 };
 export type WAPatchCreate = {
     syncAction: proto.ISyncActionValue;

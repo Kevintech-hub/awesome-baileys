@@ -55,6 +55,12 @@ export type AuthenticationCreds = SignalCreds & {
     nextPreKeyId: number;
     lastAccountSyncTimestamp?: number;
     platform?: string;
+    /**
+     * NCT salt for deriving cstokens, delivered via the `nct_salt_sync` app-state
+     * collection. Used as the privacy-token fallback on 1:1 sends when no tctoken
+     * is available (avoids the 463 reach-out rate-lock). See [[Utils/cstoken]].
+     */
+    nctSalt?: Uint8Array;
     processedHistoryMessages: MinimalMessage[];
     /** number of times history & app state has been synced */
     accountSyncCounter: number;

@@ -2,6 +2,7 @@ import type { Agent } from 'https';
 import type { URL } from 'url';
 import { proto } from '../../WAProto/index.js';
 import type { ILogger } from '../Utils/logger.js';
+import type { ShortcakeAssertionSigner } from '../Utils/shortcake.js';
 import type { AuthenticationState, LIDMapping, SignalAuthState, TransactionCapabilityOptions } from './Auth.js';
 import type { BaileysEventEmitter } from './Events.js';
 import type { GroupMetadata } from './GroupMetadata.js';
@@ -144,5 +145,10 @@ export type SocketConfig = {
     handlerQueueSize?: number;
     /** provide an event emitter to listen to events */
     ev?: BaileysEventEmitter;
+    /**
+     * External WebAuthn signer; enables handling a server-forced passkey ("Shortcake") prologue
+     * (e.g. right after a pairing-code `companion_finish`). The credential source stays outside the library.
+     */
+    signPasskeyAssertion?: ShortcakeAssertionSigner;
 };
 //# sourceMappingURL=Socket.d.ts.map
