@@ -83,6 +83,10 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     fetchPrivacySettings: (force?: boolean) => Promise<{
         [_: string]: string;
     }>;
+    sendPeerMessage: (message: import("../index.js").proto.IMessage, opts?: {
+        additionalAttributes?: import("../index.js").BinaryNode["attrs"];
+        additionalNodes?: import("../index.js").BinaryNode[];
+    }) => Promise<string>;
     sendPeerDataOperationMessage: (pdoMessage: import("../index.js").proto.Message.IPeerDataOperationRequestMessage) => Promise<string>;
     createParticipantNodes: (recipientJids: string[], message: import("../index.js").proto.IMessage, extraAttrs?: import("../index.js").BinaryNode["attrs"], dsmMessage?: import("../index.js").proto.IMessage) => Promise<{
         nodes: import("../index.js").BinaryNode[];
@@ -153,6 +157,11 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
         profilePicPrivacyToken: boolean;
         lidTrustedTokenIssueToLid: boolean;
     };
+    fetchAccountReachoutTimelock: () => Promise<{
+        isActive: boolean;
+        timeEnforcementEnds: number;
+        enforcementType: string;
+    }>;
     createCallLink: (type: "audio" | "video", event?: {
         startTime: number;
     }, timeoutMs?: number) => Promise<string | undefined>;
