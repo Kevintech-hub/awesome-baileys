@@ -88,7 +88,7 @@ export type SignalDataTypeMap = {
     'device-list': string[];
     'identity-key': Uint8Array;
     tctoken: {
-        token: Buffer;
+        token?: Buffer;
         timestamp?: string;
         senderTimestamp?: number;
     };
