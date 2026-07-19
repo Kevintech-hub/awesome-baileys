@@ -110,6 +110,13 @@ export type SignalKeyStore = {
 export type SignalKeyStoreWithTransaction = SignalKeyStore & {
     isInTransaction: () => boolean;
     transaction<T>(exec: () => Promise<T>, key: string): Promise<T>;
+    /**
+     * Run `work` OUTSIDE any active transaction context so its reads/writes go straight to
+     * the underlying store. Needed for fire-and-forget writes scheduled inside a transaction
+     * body but executed AFTER that transaction has committed — without this they land in the
+     * already-flushed transaction context and are silently dropped.
+     */
+    exitTransaction<T>(work: () => Promise<T>): Promise<T>;
 };
 export type TransactionCapabilityOptions = {
     maxCommitRetries: number;
