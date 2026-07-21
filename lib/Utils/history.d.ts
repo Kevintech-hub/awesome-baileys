@@ -13,6 +13,7 @@ export declare const processHistoryMessage: (item: proto.IHistorySync, logger?: 
         timestamp: number;
         senderTimestamp: number;
     }[];
+    nctSalt: Uint8Array<ArrayBufferLike> | undefined;
     pastParticipants: proto.IPastParticipants[] | null | undefined;
     syncType: proto.HistorySync.HistorySyncType | null | undefined;
     progress: number | null | undefined;
@@ -28,6 +29,7 @@ export declare const downloadAndProcessHistorySyncNotification: (msg: proto.Mess
         timestamp: number;
         senderTimestamp: number;
     }[];
+    nctSalt: Uint8Array<ArrayBufferLike> | undefined;
     pastParticipants: proto.IPastParticipants[] | null | undefined;
     syncType: proto.HistorySync.HistorySyncType | null | undefined;
     progress: number | null | undefined;

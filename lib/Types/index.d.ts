@@ -30,6 +30,18 @@ export declare enum DisconnectReason {
     connectionReplaced = 440,
     timedOut = 408,
     loggedOut = 401,
+    /**
+     * Account temporarily banned — the server reports an expiry. Not a logout: the
+     * credentials stay valid, so do NOT wipe them, but retrying is pointless until it
+     * lapses. Mirrors whatsmeow ConnectFailureTempBanned / Beeper's TemporaryBan.
+     */
+    temporaryBan = 402,
+    /**
+     * Account banned. WA Web labels this "BANNED"; whatsmeow treats it as a logout
+     * (ConnectFailureUnknownLogout, covered by IsLoggedOut) — credentials are dead and
+     * the device must be re-paired.
+     */
+    banned = 406,
     badSession = 500,
     restartRequired = 515,
     multideviceMismatch = 411,
