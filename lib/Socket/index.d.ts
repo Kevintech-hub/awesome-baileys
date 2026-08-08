@@ -191,7 +191,7 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
         height: number;
     }) => Promise<void>;
     removeProfilePicture: (jid: string) => Promise<void>;
-    updateProfileStatus: (status: string) => Promise<void>;
+    updateProfileStatus: (status: string | import("./chats.js").StatusUpdateInput) => Promise<void>;
     updateProfileName: (name: string) => Promise<void>;
     updateBlockStatus: (jid: string, action: "block" | "unblock") => Promise<void>;
     updateDisableLinkPreviewsPrivacy: (isPreviewsDisabled: boolean) => Promise<void>;
@@ -253,6 +253,7 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
         exists: boolean;
     }[] | undefined>;
     updateServerTimeOffset: ({ attrs }: import("../index.js").BinaryNode) => void;
+    getServerTime: () => number;
     getUnifiedSessionId: () => string;
     disposables: (() => void)[];
 };

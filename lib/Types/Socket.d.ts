@@ -70,6 +70,12 @@ export type SocketConfig = {
     maxMsgRetryCount: number;
     /** time to wait for the generation of the next QR in ms */
     qrTimeout?: number;
+    /** test-only: trust anchor for the inbound Noise cert chain. Defaults to WA_CERT_DETAILS.
+     * Used by the in-process fake-server cross-check harness; leave unset in production. */
+    certTrustAnchor?: {
+        publicKey: Uint8Array;
+        serial: number;
+    };
     /** provide an auth state object to maintain the auth state */
     auth: AuthenticationState;
     /** manage history processing with this control; by default will sync up everything */

@@ -20,7 +20,7 @@ export declare function isTcTokenExpired(timestamp: number | string | null | und
  * Returns true if the senderTimestamp has crossed into a new bucket,
  * indicating it's time to re-issue the token.
  */
-export declare function shouldSendNewTcToken(senderTimestamp: number | undefined): boolean;
+export declare function shouldSendNewTcToken(senderTimestamp: number | undefined, nowSeconds?: number): boolean;
 /**
  * Resolve a JID to its LID for tctoken storage.
  * Mirrors Signal session key patterns — tctokens are stored/looked up by LID.

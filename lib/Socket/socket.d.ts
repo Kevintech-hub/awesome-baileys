@@ -45,6 +45,8 @@ export declare const makeSocket: (config: SocketConfig) => {
         exists: boolean;
     }[] | undefined>;
     updateServerTimeOffset: ({ attrs }: BinaryNode) => void;
+    /** Server-corrected wall clock (ms): Date.now() adjusted by the measured server time offset. */
+    getServerTime: () => number;
     getUnifiedSessionId: () => string;
     disposables: (() => void)[];
 };

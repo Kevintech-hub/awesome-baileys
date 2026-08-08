@@ -61,6 +61,23 @@ export type AuthenticationCreds = SignalCreds & {
      * is available (avoids the 463 reach-out rate-lock). See [[Utils/cstoken]].
      */
     nctSalt?: Uint8Array;
+    /**
+     * Companion meta nonce (HistorySync field 16), captured on the initial bootstrap.
+     * Sent as the `Companion_User_Secret` header when deleting media the companion
+     * uploaded. Mirrors whatsmeow's Store.CompanionMetaNonce (6723e55).
+     */
+    companionMetaNonce?: string;
+    /**
+     * Server-issued attributes captured from the post-login `<success>` stanza
+     * (account creation time, edge location, props/abprops catalogue versions, and
+     * the companion static key). Informational / used for AB-prop version tracking
+     * and diagnostics; persisted only when a value actually changes.
+     */
+    accountCreationTs?: number;
+    connectionLocation?: string;
+    propsVersion?: string;
+    abPropsVersion?: string;
+    companionEncStatic?: Uint8Array;
     processedHistoryMessages: MinimalMessage[];
     /** number of times history & app state has been synced */
     accountSyncCounter: number;

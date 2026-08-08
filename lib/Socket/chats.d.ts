@@ -6,6 +6,15 @@ import type { LabelActionBody } from '../Types/Label.js';
 import { type BinaryNode } from '../WABinary/index.js';
 import { USyncQuery } from '../WAUSync/index.js';
 export declare const buildProfilePictureQueryContent: (type: "preview" | "image", tcTokenContent?: BinaryNode[]) => BinaryNode[];
+/** structured status input, mirrors WA's SetStatusInput for the mex mutation */
+export type StatusUpdateInput = {
+    /** the status/about text */
+    text?: string;
+    /** a single emoji to attach to the status */
+    emoji?: string;
+    /** ephemeral duration in seconds; 0 = permanent */
+    ephemeralDurationSec?: number;
+};
 export declare const makeChatsSocket: (config: SocketConfig) => {
     serverProps: {
         /** AB prop 10518: gate tctoken on 1:1 messages. Default true (safe: avoids server error 463). */
@@ -52,7 +61,7 @@ export declare const makeChatsSocket: (config: SocketConfig) => {
         height: number;
     }) => Promise<void>;
     removeProfilePicture: (jid: string) => Promise<void>;
-    updateProfileStatus: (status: string) => Promise<void>;
+    updateProfileStatus: (status: string | StatusUpdateInput) => Promise<void>;
     updateProfileName: (name: string) => Promise<void>;
     updateBlockStatus: (jid: string, action: "block" | "unblock") => Promise<void>;
     updateDisableLinkPreviewsPrivacy: (isPreviewsDisabled: boolean) => Promise<void>;
@@ -115,6 +124,7 @@ export declare const makeChatsSocket: (config: SocketConfig) => {
         exists: boolean;
     }[] | undefined>;
     updateServerTimeOffset: ({ attrs }: BinaryNode) => void;
+    getServerTime: () => number;
     getUnifiedSessionId: () => string;
     disposables: (() => void)[];
 };
