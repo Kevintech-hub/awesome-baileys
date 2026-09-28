@@ -9,6 +9,11 @@ export declare const BufferJSON: {
 export declare const getKeyAuthor: (key: WAMessageKey | undefined | null, meId?: string) => string;
 export declare const writeRandomPadMax16: (msg: Uint8Array) => Buffer<ArrayBuffer>;
 export declare const unpadRandomMax16: (e: Uint8Array | Buffer) => Uint8Array<ArrayBuffer>;
+/**
+ * Device string hashed into phash v2: WA Web `Wid.toString({ legacy, formatFull })` is
+ * `user.0:device@server` for every server (agent always 0); whatsmeow ADString agrees.
+ */
+export declare const toPhashDeviceString: (jid: string) => string;
 export declare const generateParticipantHashV2: (participants: string[]) => string;
 export declare const encodeWAMessage: (message: proto.IMessage) => Buffer<ArrayBuffer>;
 export declare const generateRegistrationId: () => number;

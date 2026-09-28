@@ -3,6 +3,7 @@ import { proto } from '../../WAProto/index.js';
 import type { BotListInfo, ChatModification, SocketConfig, WABusinessProfile, WAMediaUpload, WAPatchCreate, WAPresence, WAPrivacyCallValue, WAPrivacyGroupAddValue, WAPrivacyMessagesValue, WAPrivacyOnlineValue, WAPrivacyValue, WAReadReceiptsValue } from '../Types/index.js';
 import type { QuickReplyAction } from '../Types/Bussines.js';
 import type { LabelActionBody } from '../Types/Label.js';
+import { type BlocklistIdentity } from '../Utils/username.js';
 import { type BinaryNode } from '../WABinary/index.js';
 import { USyncQuery } from '../WAUSync/index.js';
 export declare const buildProfilePictureQueryContent: (type: "preview" | "image", tcTokenContent?: BinaryNode[]) => BinaryNode[];
@@ -23,7 +24,10 @@ export declare const makeChatsSocket: (config: SocketConfig) => {
         profilePicPrivacyToken: boolean;
         /** AB prop 14303: issue tctokens to LID instead of PN. WA Web default: false. */
         lidTrustedTokenIssueToLid: boolean;
+        /** AB prop 24184 `peer_message_lid_migration_outgoing`: address peer messages to our own LID. WA Web default: false. */
+        peerMessageLidOutgoing: boolean;
     };
+    setHistorySyncBlobProcessedHandler: (handler: (notification: proto.Message.IHistorySyncNotification) => void) => void;
     fetchAccountReachoutTimelock: () => Promise<{
         isActive: boolean;
         timeEnforcementEnds: number;
@@ -63,7 +67,7 @@ export declare const makeChatsSocket: (config: SocketConfig) => {
     removeProfilePicture: (jid: string) => Promise<void>;
     updateProfileStatus: (status: string | StatusUpdateInput) => Promise<void>;
     updateProfileName: (name: string) => Promise<void>;
-    updateBlockStatus: (jid: string, action: "block" | "unblock") => Promise<void>;
+    updateBlockStatus: (jid: string, action: "block" | "unblock", identity?: BlocklistIdentity) => Promise<void>;
     updateDisableLinkPreviewsPrivacy: (isPreviewsDisabled: boolean) => Promise<void>;
     updateCallPrivacy: (value: WAPrivacyCallValue) => Promise<void>;
     updateMessagesPrivacy: (value: WAPrivacyMessagesValue) => Promise<void>;
@@ -107,6 +111,14 @@ export declare const makeChatsSocket: (config: SocketConfig) => {
     waitForSocketOpen: () => Promise<void>;
     sendRawMessage: (data: Uint8Array | Buffer) => Promise<void>;
     sendNode: (frame: BinaryNode) => Promise<void>;
+    offlineBatch: {
+        start(): void;
+        onOfflineStanza(): void;
+        onBacklogProcessed(): void;
+        setBacklogCounter(counter: () => number): void;
+        stop: () => void;
+        isActive: () => boolean;
+    };
     logout: (msg?: string) => Promise<void>;
     end: (error: Error | undefined) => void;
     onUnexpectedError: (err: Error | Boom, msg: string) => void;
@@ -122,7 +134,9 @@ export declare const makeChatsSocket: (config: SocketConfig) => {
     onWhatsApp: (...phoneNumber: string[]) => Promise<{
         jid: string;
         exists: boolean;
+        lid?: string;
     }[] | undefined>;
+    resolveUsername: (handle: string, usernameKey?: string) => Promise<import("../WAUSync/index.js").UsernameLookupResult>;
     updateServerTimeOffset: ({ attrs }: BinaryNode) => void;
     getServerTime: () => number;
     getUnifiedSessionId: () => string;

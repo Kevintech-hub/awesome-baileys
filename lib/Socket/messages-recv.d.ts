@@ -100,7 +100,9 @@ export declare const makeMessagesRecvSocket: (config: SocketConfig) => {
         privacyTokenOn1to1: boolean;
         profilePicPrivacyToken: boolean;
         lidTrustedTokenIssueToLid: boolean;
+        peerMessageLidOutgoing: boolean;
     };
+    setHistorySyncBlobProcessedHandler: (handler: (notification: proto.Message.IHistorySyncNotification) => void) => void;
     fetchAccountReachoutTimelock: () => Promise<{
         isActive: boolean;
         timeEnforcementEnds: number;
@@ -137,7 +139,7 @@ export declare const makeMessagesRecvSocket: (config: SocketConfig) => {
     removeProfilePicture: (jid: string) => Promise<void>;
     updateProfileStatus: (status: string | import("./chats.js").StatusUpdateInput) => Promise<void>;
     updateProfileName: (name: string) => Promise<void>;
-    updateBlockStatus: (jid: string, action: "block" | "unblock") => Promise<void>;
+    updateBlockStatus: (jid: string, action: "block" | "unblock", identity?: import("../Utils/index.js").BlocklistIdentity) => Promise<void>;
     updateDisableLinkPreviewsPrivacy: (isPreviewsDisabled: boolean) => Promise<void>;
     updateCallPrivacy: (value: import("../Types/index.js").WAPrivacyCallValue) => Promise<void>;
     updateMessagesPrivacy: (value: import("../Types/index.js").WAPrivacyMessagesValue) => Promise<void>;
@@ -181,6 +183,14 @@ export declare const makeMessagesRecvSocket: (config: SocketConfig) => {
     waitForSocketOpen: () => Promise<void>;
     sendRawMessage: (data: Uint8Array | Buffer) => Promise<void>;
     sendNode: (frame: BinaryNode) => Promise<void>;
+    offlineBatch: {
+        start(): void;
+        onOfflineStanza(): void;
+        onBacklogProcessed(): void;
+        setBacklogCounter(counter: () => number): void;
+        stop: () => void;
+        isActive: () => boolean;
+    };
     logout: (msg?: string) => Promise<void>;
     end: (error: Error | undefined) => void;
     onUnexpectedError: (err: Error | Boom, msg: string) => void;
@@ -196,7 +206,9 @@ export declare const makeMessagesRecvSocket: (config: SocketConfig) => {
     onWhatsApp: (...phoneNumber: string[]) => Promise<{
         jid: string;
         exists: boolean;
+        lid?: string;
     }[] | undefined>;
+    resolveUsername: (handle: string, usernameKey?: string) => Promise<import("../index.js").UsernameLookupResult>;
     updateServerTimeOffset: ({ attrs }: BinaryNode) => void;
     getServerTime: () => number;
     getUnifiedSessionId: () => string;

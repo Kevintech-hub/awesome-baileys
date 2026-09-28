@@ -156,7 +156,9 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
         privacyTokenOn1to1: boolean;
         profilePicPrivacyToken: boolean;
         lidTrustedTokenIssueToLid: boolean;
+        peerMessageLidOutgoing: boolean;
     };
+    setHistorySyncBlobProcessedHandler: (handler: (notification: import("../index.js").proto.Message.IHistorySyncNotification) => void) => void;
     fetchAccountReachoutTimelock: () => Promise<{
         isActive: boolean;
         timeEnforcementEnds: number;
@@ -193,7 +195,7 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     removeProfilePicture: (jid: string) => Promise<void>;
     updateProfileStatus: (status: string | import("./chats.js").StatusUpdateInput) => Promise<void>;
     updateProfileName: (name: string) => Promise<void>;
-    updateBlockStatus: (jid: string, action: "block" | "unblock") => Promise<void>;
+    updateBlockStatus: (jid: string, action: "block" | "unblock", identity?: import("../index.js").BlocklistIdentity) => Promise<void>;
     updateDisableLinkPreviewsPrivacy: (isPreviewsDisabled: boolean) => Promise<void>;
     updateCallPrivacy: (value: import("../index.js").WAPrivacyCallValue) => Promise<void>;
     updateMessagesPrivacy: (value: import("../index.js").WAPrivacyMessagesValue) => Promise<void>;
@@ -236,6 +238,14 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     waitForSocketOpen: () => Promise<void>;
     sendRawMessage: (data: Uint8Array | Buffer) => Promise<void>;
     sendNode: (frame: import("../index.js").BinaryNode) => Promise<void>;
+    offlineBatch: {
+        start(): void;
+        onOfflineStanza(): void;
+        onBacklogProcessed(): void;
+        setBacklogCounter(counter: () => number): void;
+        stop: () => void;
+        isActive: () => boolean;
+    };
     logout: (msg?: string) => Promise<void>;
     end: (error: Error | undefined) => void;
     onUnexpectedError: (err: Error | import("@hapi/boom").Boom, msg: string) => void;
@@ -251,7 +261,9 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     onWhatsApp: (...phoneNumber: string[]) => Promise<{
         jid: string;
         exists: boolean;
+        lid?: string;
     }[] | undefined>;
+    resolveUsername: (handle: string, usernameKey?: string) => Promise<import("../index.js").UsernameLookupResult>;
     updateServerTimeOffset: ({ attrs }: import("../index.js").BinaryNode) => void;
     getServerTime: () => number;
     getUnifiedSessionId: () => string;

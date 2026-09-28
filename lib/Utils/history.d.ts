@@ -37,4 +37,9 @@ export declare const downloadAndProcessHistorySyncNotification: (msg: proto.Mess
     progress: number | null | undefined;
 }>;
 export declare const getHistoryMsg: (message: proto.IMessage) => proto.Message.IHistorySyncNotification;
+/**
+ * A downloaded (non-inline) history chunk leaves a blob on the media server that WA Web
+ * (WAWebHandleHistorySyncChunk) and whatsmeow (6723e556) delete once the chunk is processed.
+ */
+export declare const shouldDeleteHistorySyncBlob: (notification: proto.Message.IHistorySyncNotification) => boolean;
 //# sourceMappingURL=history.d.ts.map

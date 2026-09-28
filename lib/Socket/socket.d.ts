@@ -2,14 +2,8 @@ import { Boom } from '@hapi/boom';
 import type { SocketConfig } from '../Types/index.js';
 import { type BinaryNode } from '../WABinary/index.js';
 import { BinaryInfo } from '../WAM/BinaryInfo.js';
-import { USyncQuery } from '../WAUSync/index.js';
+import { type UsernameLookupResult, USyncQuery } from '../WAUSync/index.js';
 import { WebSocketClient } from './Client/index.js';
-/**
- * Connects to WA servers and performs:
- * - simple queries (no retry mechanism, wait for connection establishment)
- * - listen to messages and emit events
- * - query phone connection
- */
 export declare const makeSocket: (config: SocketConfig) => {
     type: "md";
     ws: WebSocketClient;
@@ -27,6 +21,15 @@ export declare const makeSocket: (config: SocketConfig) => {
     waitForSocketOpen: () => Promise<void>;
     sendRawMessage: (data: Uint8Array | Buffer) => Promise<void>;
     sendNode: (frame: BinaryNode) => Promise<void>;
+    /** offline delivery pull loop (WA Web WAWebOfflineHandler) */
+    offlineBatch: {
+        start(): void;
+        onOfflineStanza(): void;
+        onBacklogProcessed(): void;
+        setBacklogCounter(counter: () => number): void;
+        stop: () => void;
+        isActive: () => boolean;
+    };
     logout: (msg?: string) => Promise<void>;
     end: (error: Error | undefined) => void;
     onUnexpectedError: (err: Error | Boom, msg: string) => void;
@@ -43,7 +46,9 @@ export declare const makeSocket: (config: SocketConfig) => {
     onWhatsApp: (...phoneNumber: string[]) => Promise<{
         jid: string;
         exists: boolean;
+        lid?: string;
     }[] | undefined>;
+    resolveUsername: (handle: string, usernameKey?: string) => Promise<UsernameLookupResult>;
     updateServerTimeOffset: ({ attrs }: BinaryNode) => void;
     /** Server-corrected wall clock (ms): Date.now() adjusted by the measured server time offset. */
     getServerTime: () => number;

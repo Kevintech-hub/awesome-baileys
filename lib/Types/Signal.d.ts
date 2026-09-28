@@ -13,6 +13,8 @@ type DecryptSignalProtoOpts = {
     jid: string;
     type: 'pkmsg' | 'msg';
     ciphertext: Uint8Array;
+    /** `<enc type="pkmsg" state="false">`: decrypt without persisting the resulting session (whatsmeow f376da26) */
+    stateless?: boolean;
 };
 type EncryptMessageOpts = {
     jid: string;

@@ -25,4 +25,6 @@ export * from './shortcake-crypto.js';
 export * from './shortcake.js';
 export * from './cstoken.js';
 export { makeOfflineNodeProcessor, type OfflineNodeProcessorDeps, type MessageType as OfflineNodeMessageType } from './offline-node-processor.js';
+export * from './offline-batch-requester.js';
+export * from './username.js';
 //# sourceMappingURL=index.d.ts.map

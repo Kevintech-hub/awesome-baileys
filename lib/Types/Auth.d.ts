@@ -68,6 +68,11 @@ export type AuthenticationCreds = SignalCreds & {
      */
     companionMetaNonce?: string;
     /**
+     * WA Web LOGIN_COUNTER: reset to 0 when pairing, +1 on every successful stream open,
+     * sent as ClientPayload.lc on login (WAWebClientPayload / WAWebStartBackend).
+     */
+    loginCounter?: number;
+    /**
      * Server-issued attributes captured from the post-login `<success>` stanza
      * (account creation time, edge location, props/abprops catalogue versions, and
      * the companion static key). Informational / used for AB-prop version tracking

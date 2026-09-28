@@ -1,8 +1,26 @@
 import { Boom } from '@hapi/boom';
 import { proto } from '../../WAProto/index.js';
-import type { GroupMetadata, ParticipantAction, SignalRepositoryWithLIDStore, SocketConfig } from '../Types/index.js';
+import type { GroupMetadata, ParticipantAction, SignalKeyStoreWithTransaction, SignalRepositoryWithLIDStore, SocketConfig } from '../Types/index.js';
 import type { ILogger } from '../Utils/logger.js';
 import { type BinaryNode } from '../WABinary/index.js';
+export type GroupCreateParticipant = {
+    jid: string;
+    phoneNumber?: string;
+    privacyToken?: Uint8Array;
+};
+/**
+ * `<create>` payload as WA Web builds it (WASmaxOutGroupsCreateRequest / WAWebGroupCreateJob;
+ * whatsmeow 8b4a8ba0 + 39b719ba + e277b766 + 0dcf1f50): no dedup `key`, LID participants
+ * carry `phone_number`, explicit ephemeral / approval / member-add defaults.
+ */
+export declare const buildGroupCreateNode: (subject: string, participants: GroupCreateParticipant[], extraContent?: BinaryNode[]) => BinaryNode;
+/** Normalizes participants, looks up the phone number of LID participants and their privacy tokens. */
+export declare const resolveGroupCreateParticipants: (jids: string[], { authState, lidMapping }: {
+    authState: {
+        keys: SignalKeyStoreWithTransaction;
+    };
+    lidMapping: SignalRepositoryWithLIDStore["lidMapping"];
+}) => Promise<GroupCreateParticipant[]>;
 export declare const makeGroupsSocket: (config: SocketConfig) => {
     groupMetadata: (jid: string) => Promise<GroupMetadata>;
     groupCreate: (subject: string, participants: string[]) => Promise<GroupMetadata>;
@@ -49,7 +67,9 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
         privacyTokenOn1to1: boolean;
         profilePicPrivacyToken: boolean;
         lidTrustedTokenIssueToLid: boolean;
+        peerMessageLidOutgoing: boolean;
     };
+    setHistorySyncBlobProcessedHandler: (handler: (notification: proto.Message.IHistorySyncNotification) => void) => void;
     fetchAccountReachoutTimelock: () => Promise<{
         isActive: boolean;
         timeEnforcementEnds: number;
@@ -89,7 +109,7 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
     removeProfilePicture: (jid: string) => Promise<void>;
     updateProfileStatus: (status: string | import("./chats.js").StatusUpdateInput) => Promise<void>;
     updateProfileName: (name: string) => Promise<void>;
-    updateBlockStatus: (jid: string, action: "block" | "unblock") => Promise<void>;
+    updateBlockStatus: (jid: string, action: "block" | "unblock", identity?: import("../Utils/index.js").BlocklistIdentity) => Promise<void>;
     updateDisableLinkPreviewsPrivacy: (isPreviewsDisabled: boolean) => Promise<void>;
     updateCallPrivacy: (value: import("../Types/index.js").WAPrivacyCallValue) => Promise<void>;
     updateMessagesPrivacy: (value: import("../Types/index.js").WAPrivacyMessagesValue) => Promise<void>;
@@ -122,7 +142,7 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
     ev: any;
     authState: {
         creds: import("../Types/index.js").AuthenticationCreds;
-        keys: import("../Types/index.js").SignalKeyStoreWithTransaction;
+        keys: SignalKeyStoreWithTransaction;
     };
     signalRepository: SignalRepositoryWithLIDStore;
     logger: ILogger;
@@ -133,6 +153,14 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
     waitForSocketOpen: () => Promise<void>;
     sendRawMessage: (data: Uint8Array | Buffer) => Promise<void>;
     sendNode: (frame: BinaryNode) => Promise<void>;
+    offlineBatch: {
+        start(): void;
+        onOfflineStanza(): void;
+        onBacklogProcessed(): void;
+        setBacklogCounter(counter: () => number): void;
+        stop: () => void;
+        isActive: () => boolean;
+    };
     logout: (msg?: string) => Promise<void>;
     end: (error: Error | undefined) => void;
     onUnexpectedError: (err: Error | Boom, msg: string) => void;
@@ -148,7 +176,9 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
     onWhatsApp: (...phoneNumber: string[]) => Promise<{
         jid: string;
         exists: boolean;
+        lid?: string;
     }[] | undefined>;
+    resolveUsername: (handle: string, usernameKey?: string) => Promise<import("../index.js").UsernameLookupResult>;
     updateServerTimeOffset: ({ attrs }: BinaryNode) => void;
     getServerTime: () => number;
     getUnifiedSessionId: () => string;

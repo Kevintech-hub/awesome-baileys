@@ -11,6 +11,8 @@ type ProcessMessageContext = {
     options: RequestInit;
     signalRepository: SignalRepositoryWithLIDStore;
     getMessage: SocketConfig['getMessage'];
+    /** called once a downloaded history chunk has been processed (so its blob can be deleted) */
+    onHistorySyncBlobProcessed?: (notification: proto.Message.IHistorySyncNotification) => void;
 };
 /** Cleans a received message to further processing */
 export declare const cleanMessage: (message: WAMessage, meId: string, meLid: string) => void;
@@ -55,6 +57,16 @@ export declare function decryptPollVote({ encPayload, encIv }: proto.Message.IPo
  * @returns event response message
  */
 export declare function decryptEventResponse({ encPayload, encIv }: proto.Message.IPollEncValue, { eventCreatorJid, eventMsgId, eventEncKey, responderJid }: EventContext): proto.Message.EventResponseMessage;
+type AddonLidMapping = {
+    getLIDForPN(pn: string): Promise<string | null | undefined>;
+    getPNForLID(lid: string): Promise<string | null | undefined>;
+};
+/**
+ * WA Web WAWebAddonEncryption.decryptAddOn (zapo 0e921e3f): an addon (poll vote, event
+ * response, …) may be sealed with either identity of the original author and the addon
+ * sender — try both as LIDs, then both as PNs, then exactly as received.
+ */
+export declare const decryptAddonWithFallback: <T>(originalSender: string, addonSender: string, lidMapping: AddonLidMapping, tryDecrypt: (originalSenderJid: string, addonSenderJid: string) => T) => Promise<T>;
 type SecretEncMsgContext = {
     getMessage: SocketConfig['getMessage'];
     signalRepository: SignalRepositoryWithLIDStore;
@@ -79,6 +91,6 @@ export declare function decryptSecretEncryptedMessage(secretMsg: proto.Message.I
  * Non-edit payloads (e.g. EVENT_EDIT) and already-wrapped ones pass through unchanged.
  */
 export declare const rewriteSecretEditToProtocolMessage: (decrypted: proto.IMessage, secretMsg: proto.Message.ISecretEncryptedMessage) => proto.IMessage;
-declare const processMessage: (message: WAMessage, { shouldProcessHistoryMsg, placeholderResendCache, ev, creds, signalRepository, keyStore, logger, options, getMessage }: ProcessMessageContext) => Promise<void>;
+declare const processMessage: (message: WAMessage, { shouldProcessHistoryMsg, placeholderResendCache, ev, creds, signalRepository, keyStore, logger, options, getMessage, onHistorySyncBlobProcessed }: ProcessMessageContext) => Promise<void>;
 export default processMessage;
 //# sourceMappingURL=process-message.d.ts.map

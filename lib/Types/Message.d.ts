@@ -35,6 +35,8 @@ export type WAMessageKey = proto.IMessageKey & {
     server_id?: string;
     addressingMode?: string;
     isViewOnce?: boolean;
+    /** set on channel statuses delivered as top-level <status> stanzas (whatsmeow a2381054) */
+    isNewsletterStatus?: boolean;
 };
 export type WATextMessage = proto.Message.IExtendedTextMessage;
 export type WAContextInfo = proto.IContextInfo;
