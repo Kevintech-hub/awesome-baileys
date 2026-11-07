@@ -80,6 +80,17 @@ export type SocketConfig = {
     auth: AuthenticationState;
     /** manage history processing with this control; by default will sync up everything */
     shouldSyncHistoryMessage: (msg: proto.Message.IHistorySyncNotification) => boolean;
+    /**
+     * fork-only, default false: when true, the statuses posted before pairing (history sync INITIAL_STATUS_V3, WA Web
+     * WAWebHistorySyncHandleStatusMessages) are emitted in `messaging-history.set`: oldest first, as `status@broadcast`
+     * messages with the poster in `key.participant`, no chats or contacts, expired ones kept (WA Web leaves expiry to
+     * the display). Only for the chunks `shouldSyncHistoryMessage` lets through.
+     * Off by default because the event buffer folds a live 'notify' upsert into a buffered history set that holds the
+     * same key (event-buffer.ts, locked by its 'folds the live upsert into the buffered history set' test), so a status
+     * posted around pairing time could reach the app only in `messaging-history.set` and miss `messages.upsert`.
+     * The buffer also overwrites `syncType` per chunk: pick these out by `key.remoteJid === 'status@broadcast'`.
+     */
+    processHistoryStatuses?: boolean;
     /** transaction capability options for SignalKeyStore */
     transactionOpts: TransactionCapabilityOptions;
     /** marks the client as online whenever the socket successfully connects */
